@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "本地模型网页翻译",
+  "version": "1.10.1",
+  "description": "使用本机 OpenAI 兼容模型翻译选中文字或整个网页。",
+  "minimum_chrome_version": "102",
+  "permissions": ["activeTab", "contextMenus", "scripting", "storage"],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "content_scripts": [{
+    "matches": ["http://*/*", "https://*/*"],
+    "js": ["selection.js"],
+    "run_at": "document_idle",
+    "all_frames": true
+  }],
+  "background": { "service_worker": "background.js" },
+  "commands": {
+    "translate-selected-text": {
+      "suggested_key": { "windows": "Ctrl+Shift+E" },
+      "description": "翻译当前选中的文字"
+    }
+  },
+  "action": {
+    "default_title": "本地模型网页翻译",
+    "default_popup": "popup.html"
+  }
+}

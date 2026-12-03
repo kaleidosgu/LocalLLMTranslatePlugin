@@ -1,0 +1,13 @@
+{
+  "name": "local-llm-translate-plugin",
+  "private": true,
+  "version": "1.10.1",
+  "description": "Chrome extension for translating web pages with a local OpenAI-compatible model",
+  "scripts": {
+    "check": "node --check background.js && node --check content.js && node --check selection.js && node --check popup.js",
+    "test": "node --test tests/background.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
